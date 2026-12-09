@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Depth zero is the seed [0], followed by depths one and two giving 01 and 0102. The image of zero begins with zero, so every prefix extends the previous one.",
+      "clause": "tribonacci-fixed-word",
+      "conclusion": "The nested lists are the successive prefixes of the fixed Tribonacci word used for the position table in the paper.",
+      "definitions": "The images are the lists [0, 1], [0, 2], and [0]. The prefix recursion concatenates the images of all letters in the previous list.",
+      "dependencies": "The word comes from list iteration in Mathlib and the substitution in §2, equation (4), and §4, printed page 8.",
+      "hypotheses": "Iteration starts with the singleton [0]. Each image remains in the alphabet {0, 1, 2}, which makes the last pattern apply to the letter 2 throughout the construction.",
+      "nonvacuity": "The nonempty prefix chain has unbounded length, since every image begins with zero and expanding any zero adds a letter.",
+      "quantifiers": "A single deterministic substitution defines the infinite word over the three-letter alphabet, starting at the letter zero.",
+      "scope_and_credit": "Fokkink and Rust use this substitution to define the Tribonacci word. The present claim concerns how its letter positions relate to 2-Splythoff Nim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 1 the count before the occurrence is zero. The first zero is at index zero and the first two is at index three, yielding the manuscript positions 1 and 4.",
+      "clause": "letter-occurrences",
+      "conclusion": "For rank n minus one, x plus one is X_n and z plus one is Z_n. Each position is determined uniquely across all sufficiently long prefixes.",
+      "definitions": "Optional zero-based list lookup selects the letter at the witness position, and counting that letter strictly before the position determines its zero-based occurrence rank.",
+      "dependencies": "The count and optional indexing use finite lists. Equation (4), Theorem 1's notation, and §4 supply the matching word and position conventions.",
+      "hypotheses": "Each witness prefix belongs to the fixed-word chain. The two occurrence predicates use letters 0 and 2 with the same rank, and their prefix lengths may differ.",
+      "nonvacuity": "The expansion by the third iterate of the substitution contains both letters in the image of every alphabet letter, so every occurrence rank is available.",
+      "quantifiers": "The manuscript ranges over every integer n at least one. The code chooses rank n minus one in the natural numbers for both letter occurrences.",
+      "scope_and_credit": "Fokkink and Rust use the first and third rows of the Tribonacci position table for the p. 18 observation. These are rows of positions of letters 0 and 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero removal is excluded in the double branch. The allowed differences are zero and one, and the condition excludes the difference two.",
+      "clause": "single-and-double",
+      "conclusion": "The direct double branch returns the two post-removal sizes, including an empty pile when a removal uses every counter from that pile.",
+      "definitions": "The first two disjuncts reduce one coordinate strictly while fixing the other. A double subtracts r from the first pile and s from the second.",
+      "dependencies": "Subtraction occurs after the respective upper bounds. These single and double rules correspond to §1, printed page 2, and §10, printed page 18.",
+      "hypotheses": "The double requires both removal amounts to be positive and bounded by the respective pile. The inequalities r ≤ s + 1 and s ≤ r + 1 give the integral condition |r−s| < 2.",
+      "nonvacuity": "The relation includes removing one counter from a positive pile and includes taking one from each pile of size at least one.",
+      "quantifiers": "Moves range over natural input and output pile sizes, with two natural removal amounts existentially chosen in the double branch.",
+      "scope_and_credit": "The open question uses Fokkink and Rust's parameter a = 2. Their ordinary Splythoff game in §2 uses equal removals.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If both piles are emptied, the remainder is zero and the positive output requirements make a split impossible. A remainder of one likewise has only the ordinary double outcome.",
+      "clause": "optional-split",
+      "conclusion": "The rule implements an optional split within the same move, after emptying one pile and retaining enough counters for two nonempty piles.",
+      "definitions": "The equality r = p.1 or s = p.2 records an exhausted pile, and the two positive output coordinates partition the sum of the two post-removal pile sizes.",
+      "dependencies": "The move convention comes from §2, printed page 4, and §10, printed page 18. Natural subtraction preserves the remainder under the removal bounds.",
+      "hypotheses": "The split branch inherits the positive bounded removals and the difference bound from the enclosing double. An ordinary double outcome remains available.",
+      "nonvacuity": "After taking one from each pile of (1,3), the remainder of two can be split to (1,1). This witnesses a split under the fixed parameter.",
+      "quantifiers": "For an eligible double move, every ordered pair of positive natural pile sizes whose sum is the remainder is an allowed split outcome.",
+      "scope_and_credit": "Fokkink and Rust allow a split only after a double. The code preserves that restriction and represents the piles by interchangeable coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero total the only position is (0,0). It has no legal moves and is losing under normal play, agreeing with the zero-fuel clause at reachable inputs.",
+      "clause": "normal-play-losing",
+      "conclusion": "On a call with fuel at least the position's pile total, the recursion gives its normal-play P-position predicate by induction on fuel.",
+      "definitions": "A position is losing precisely when every legal follower is winning. The initial fuel is the position's total number of counters.",
+      "dependencies": "The fuel bound derives directly from the move relation. The normal-play and P-position conventions are stated in §1, printed page 2.",
+      "hypotheses": "A single strictly decreases the pile total. A double removes two positive quantities, and splitting the remainder preserves its reduced total.",
+      "nonvacuity": "For example (0,0) is losing and any position with exactly one nonempty pile can move to it, hence is winning.",
+      "quantifiers": "The recursion checks every legal follower of each position and requires that follower to be winning for its next player.",
+      "scope_and_credit": "The source asks about P-positions, which use the losing and winning distinction. Its separate §9 questions concern the full range of Grundy values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least positive smaller pile of a losing pair has no earlier coordinates and gives rank zero. Coordinates with m = 0 are excluded by construction.",
+      "clause": "ordered-p-position-rank",
+      "conclusion": "Two distinct losing pairs with the same smaller pile would admit a single move between them. Counting their earlier smaller coordinates therefore gives the exact sequence rank.",
+      "definitions": "EarlierSmallPiles consists of the bounded set of positive smaller coordinates m below a for which some sorted pair (m,b) is losing. Its ncard is the rank.",
+      "dependencies": "The cardinality uses the set bounded by m < a on Target.lean line 22, the move relation for uniqueness at a fixed first coordinate, and the normal-play losing predicate.",
+      "hypotheses": "The pair satisfies 0 < a and a ≤ b. Swapping coordinates preserves the move relation and losing status, so sorting gives a representative of each unordered position.",
+      "nonvacuity": "Table 9 starts with (1,3). For arbitrary ranks the target requires existence of the corresponding losing pair, rather than using a conditional over pairs that might be absent.",
+      "quantifiers": "Every natural rank has an existential pair of positive sorted piles. Rank zero corresponds to the first nonzero P-position in the manuscript.",
+      "scope_and_credit": "The ordering follows the A-row of Table 9, with the B-row holding larger pile sizes. The data in the paper supply the first entries of the proposed sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The terminal pair is excluded even though it is losing. In the first pair from Table 9, a = 1 and b = 3.",
+      "clause": "omit-terminal-and-read-larger-pile",
+      "conclusion": "The restriction on a omits the terminal (0,0) and retains the nonzero P-positions, so b is the desired entry in the B-row.",
+      "definitions": "Under a ≤ b the output b is the larger pile size B_n, including the usual meaning of larger as the maximum when sizes are equal.",
+      "dependencies": "This uses the single-move rule and the losing predicate. The convention of omitting the terminal pair is given in §1 and visible in Table 9.",
+      "hypotheses": "The witness must be losing and have a positive smaller pile. Any position with exactly one nonempty pile has a single move to (0,0), hence is winning.",
+      "nonvacuity": "The first larger-pile size 3 occurs in Table 9 and is positive. Both the rank predicate and the equality refer to an actual positive pile.",
+      "quantifiers": "The larger pile is read at every rank of the sorted nonzero P-positions. The rank counts positive smaller piles only.",
+      "scope_and_credit": "The target denotes the B-row of 2-Splythoff, while the authors identify the distinct sum row for ordinary Splythoff in Theorem 1 and Lemma 18.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case rank zero reads the first nonzero losing position and the first occurrences. The one-based shift adds one to both positions and cancels in their difference.",
+      "clause": "universal-b-row-identity",
+      "conclusion": "The proposition asserts the positive universal equality. The paper's first three values 3, 8, 12 agree with Z_n minus X_n in that order.",
+      "definitions": "With the zero-based letter positions x and z and the larger pile b, the equation z = x + b expresses B_n = Z_n − X_n after the common position shift.",
+      "dependencies": "The equation uses natural addition, avoiding truncated subtraction in the target. The other conjuncts refer to the earlier-pile cardinality, losing recursion and the fixed word.",
+      "hypotheses": "The rank, losing-pair, and letter-occurrence conjuncts select precisely the manuscript's entries. The game parameter is already fixed in the move definition.",
+      "nonvacuity": "The first three position pairs (1,4), (3,11), and (5,17) give the first three B entries in Table 9. The universal assertion extends to all ranks.",
+      "quantifiers": "The universal natural rank and the four existential witnesses instantiate one identity for each n at least one, with all witnesses bound to the same rank.",
+      "scope_and_credit": "Fokkink and Rust propose the identity before Table 9 in §10. Table 9 is finite evidence, and Theorem 1 and Lemma 18 settle only the ordinary game's coordinate formulas.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "09f187d25d05345e42ed9f05f7efc075f3664ed3502648bb979bd39971fc7d30",
+  "repository": "lean4human/L4H-20261209-182249-1C43-TwoSplythoffTribonacciRowDifference",
+  "reviewer_operation": "site-review-U3vR15c4V09gh3zzQPxstQrSuillfNCMkMqP008WxRc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses cover the seeded Tribonacci substitution, its one-based zero and two positions, all three move types for parameter two, the normal-play recursion, and the sorted nonzero losing-position rank. They link every positive manuscript index to one natural Lean rank and verify the direction of the equality using the first three entries in Table 9. The frozen README and Target.lean supply exact excerpts. The related substitution and Grundy questions are recorded at their own paper coordinates.",
+  "source_digest": "ea408d339f1c0b24080d5f235966841ec799aeca7211a66889d8270c3ff54100",
+  "target_id": "proposition"
+}
