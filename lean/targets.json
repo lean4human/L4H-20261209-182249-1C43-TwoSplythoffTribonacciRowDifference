@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-182249-1C43-TwoSplythoffTribonacciRowDifference",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\omega$ be the Tribonacci word obtained by iterating the substitution $\\theta(0)=01$, $\\theta(1)=02$, $\\theta(2)=0$ on $0$. Number its letter positions starting at $1$. For each integer $n\\ge 1$, let $X_n$ and $Z_n$ be the positions of the $n$th $0$ and the $n$th $2$, respectively.\n\nList the nonzero P-positions of 2-Splythoff Nim as $(A_n,B_n)$, with $A_n\\le B_n$, in increasing order of $A_n$, starting at $n=1$. Is the following identity true for every integer $n\\ge 1$?\n\n$$\nB_n=Z_n-X_n.\n$$",
+          "title": "Fokkink–Rust’s question on the B-row of 2-Splythoff Nim and the Tribonacci word",
+          "value": "The identity would determine the larger pile in every nonzero P-position of 2-Splythoff Nim directly from the locations of two letters in the Tribonacci word."
+        },
+        "zh": {
+          "statement": "设 $\\omega$ 是从 $0$ 开始反复应用替换 $\\theta(0)=01$, $\\theta(1)=02$, $\\theta(2)=0$ 得到的 Tribonacci 词。字母位置从 $1$ 开始编号。对每个整数 $n\\ge 1$，分别用 $X_n$ 和 $Z_n$ 表示第 $n$ 个 $0$ 和第 $n$ 个 $2$ 的位置。\n\n将 2-Splythoff Nim 的非零 P 局面按较小堆大小 $A_n$ 递增排列，记为 $(A_n,B_n)$，其中 $A_n\\le B_n$，编号从 $n=1$ 开始。对每个整数 $n\\ge 1$，下列等式是否成立？\n\n$$\nB_n=Z_n-X_n.\n$$",
+          "title": "Fokkink–Rust 关于 2-Splythoff Nim 的 B 行与 Tribonacci 词的问题",
+          "value": "若等式成立，每个非零 P 局面的较大堆大小都可以直接由 Tribonacci 词中两种字母的位置确定。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Robbert Fokkink",
+          "Dan Rust"
+        ],
+        "locator": "arXiv:1904.08339v2, §10, printed p. 18, paragraph immediately before Table 9. See §2, printed pp. 4–5, and §4, printed pp. 8–9, for notation and conventions.",
+        "path": "README.md",
+        "prior_credit": "Fokkink and Rust state the proposed identity and give the initial entries of the 2-Splythoff Nim B-row in Table 9. Their Theorem 1 identifies the two adjacent row differences with the two coordinates of the P-positions of ordinary Splythoff Nim.",
+        "revision": "169c41b4ad9ff6a50ab4a1a53f4764d3b218a385",
+        "sha256": "ea408d339f1c0b24080d5f235966841ec799aeca7211a66889d8270c3ff54100"
+      },
+      "state": "preparing",
+      "target_digest": "bcba485a5e1845d0b183ac54a3c1d237c683d7416f44cd1b17daaea755f0e459"
+    }
+  }
 }
