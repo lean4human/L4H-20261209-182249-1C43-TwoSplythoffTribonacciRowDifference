@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\omega$ be the Tribonacci word obtained by iterating the substitution $\\theta(0)=01$, $\\theta(1)=02$, $\\theta(2)=0$ on $0$.",
+      "id": "tribonacci-fixed-word",
+      "lean_fragment": "def splythoffTribonacciImage : ℕ → List ℕ\n  | 0 => [0, 1]\n  | 1 => [0, 2]\n  | _ => [0]\n\ndef splythoffTribonacciPrefix : ℕ → List ℕ\n  | 0 => [0]\n  | depth + 1 => (splythoffTribonacciPrefix depth).flatMap splythoffTribonacciImage",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Number its letter positions starting at $1$. For each integer $n\\ge 1$, let $X_n$ and $Z_n$ be the positions of the $n$th $0$ and the $n$th $2$, respectively.",
+      "id": "letter-occurrences",
+      "lean_fragment": "def splythoffTribonacciOccurrence (letter rank position : ℕ) : Prop :=\n  ∃ depth : ℕ,\n    let word := splythoffTribonacciPrefix depth\n    word[position]? = some letter ∧ (word.take position).count letter = rank",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The game has two piles of nonnegative sizes and uses normal play. A move can remove a positive number of counters from one pile, or remove positive numbers $r$ and $s$ from the two piles with $|r-s|<2$.",
+      "id": "single-and-double",
+      "lean_fragment": "def splythoffTwoMove (p q : ℕ × ℕ) : Prop :=\n  (q.1 < p.1 ∧ q.2 = p.2) ∨\n  (q.1 = p.1 ∧ q.2 < p.2) ∨\n  ∃ r s : ℕ,\n    0 < r ∧ 0 < s ∧ r ≤ p.1 ∧ s ≤ p.2 ∧\n    r ≤ s + 1 ∧ s ≤ r + 1 ∧\n    ((q.1 = p.1 - r ∧ q.2 = p.2 - s) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If such a double move empties one pile and leaves counters in the other, the player may split the remaining counters into two nonempty piles as part of the same move.",
+      "id": "optional-split",
+      "lean_fragment": "      ((r = p.1 ∨ s = p.2) ∧ 0 < q.1 ∧ 0 < q.2 ∧\n        q.1 + q.2 = (p.1 - r) + (p.2 - s)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A P-position is a losing position for the player to move.",
+      "id": "normal-play-losing",
+      "lean_fragment": "def splythoffTwoLosingWithin : ℕ → ℕ × ℕ → Prop\n  | 0, _ => True\n  | fuel + 1, p =>\n    ∀ q : ℕ × ℕ, splythoffTwoMove p q → ¬ splythoffTwoLosingWithin fuel q\n\ndef splythoffTwoLosing (p : ℕ × ℕ) : Prop :=\n  splythoffTwoLosingWithin (p.1 + p.2) p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "List the nonzero P-positions of 2-Splythoff Nim as $(A_n,B_n)$, with $A_n\\le B_n$, in increasing order of $A_n$, starting at $n=1$.",
+      "id": "ordered-p-position-rank",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ rank : ℕ, ∃ a b x z : ℕ,\n    0 < a ∧ a ≤ b ∧ splythoffTwoLosing (a, b) ∧\n    (splythoffTwoEarlierSmallPiles a).ncard = rank ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The row in the question lists the larger pile sizes $B_n$. The terminal P-position $(0,0)$ is omitted from this row.",
+      "id": "omit-terminal-and-read-larger-pile",
+      "lean_fragment": "  ∀ rank : ℕ, ∃ a b x z : ℕ,\n    0 < a ∧ a ≤ b ∧ splythoffTwoLosing (a, b) ∧\n    (splythoffTwoEarlierSmallPiles a).ncard = rank ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the following identity true for every integer $n\\ge 1$?\n\n$$\nB_n=Z_n-X_n.\n$$",
+      "id": "universal-b-row-identity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ rank : ℕ, ∃ a b x z : ℕ,\n    0 < a ∧ a ≤ b ∧ splythoffTwoLosing (a, b) ∧\n    (splythoffTwoEarlierSmallPiles a).ncard = rank ∧\n    splythoffTribonacciOccurrence 0 rank x ∧\n    splythoffTribonacciOccurrence 2 rank z ∧\n    z = x + b",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-169c41b4ad9ff6a50ab4a1a53f4764d3b218a385",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target fixes the game parameter at two and formalizes the full B-row equality at every positive manuscript index. A proof of the proposition or of its negation would answer the observation.",
+      "credit": "Robbert Fokkink and Dan Rust state the observation and give the initial data in §10, printed page 18, Table 9 of A Modification of Wythoff Nim, arXiv:1904.08339v2 (2019). Their Theorem 1 gives the coordinate formulas for ordinary Splythoff Nim.",
+      "motivation": "The proposed identity would determine the larger pile of every nonzero losing position of 2-Splythoff Nim directly from two letter locations in the Tribonacci word.",
+      "statement": "Let $\\omega$ be the Tribonacci word obtained by iterating the substitution $\\theta(0)=01$, $\\theta(1)=02$, $\\theta(2)=0$ on $0$. Number its letter positions starting at $1$. For each integer $n\\ge 1$, let $X_n$ and $Z_n$ be the positions of the $n$th $0$ and the $n$th $2$, respectively.\n\nList the nonzero P-positions of 2-Splythoff Nim as $(A_n,B_n)$, with $A_n\\le B_n$, in increasing order of $A_n$, starting at $n=1$. Is the following identity true for every integer $n\\ge 1$?\n\n$$\nB_n=Z_n-X_n.\n$$",
+      "title": "Fokkink–Rust’s question on the B-row of 2-Splythoff Nim and the Tribonacci word"
+    },
+    "zh": {
+      "contribution": "Lean 目标将游戏参数固定为 2，刻画对原稿每个正整数编号成立的完整 B 行等式。证明该命题或它的否定都能回答原文观察。",
+      "credit": "Robbert Fokkink 和 Dan Rust 在《A Modification of Wythoff Nim》arXiv:1904.08339v2（2019）第 10 节印刷第 18 页提出该观察，并在表 9 给出初始数据。两位作者的定理 1 确定普通 Splythoff Nim 的坐标公式。",
+      "motivation": "若等式成立，可用 Tribonacci 词中两类字母的位置直接求出 2-Splythoff Nim 每个非零必败局面的较大堆大小。",
+      "statement": "设 $\\omega$ 是从 $0$ 开始反复应用替换 $\\theta(0)=01$, $\\theta(1)=02$, $\\theta(2)=0$ 得到的 Tribonacci 词。字母位置从 $1$ 开始编号。对每个整数 $n\\ge 1$，分别用 $X_n$ 和 $Z_n$ 表示第 $n$ 个 $0$ 和第 $n$ 个 $2$ 的位置。\n\n将 2-Splythoff Nim 的非零 P 局面按较小堆大小 $A_n$ 递增排列，记为 $(A_n,B_n)$，其中 $A_n\\le B_n$，编号从 $n=1$ 开始。对每个整数 $n\\ge 1$，下列等式是否成立？\n\n$$\nB_n=Z_n-X_n.\n$$",
+      "title": "Fokkink–Rust 关于 2-Splythoff Nim 的 B 行与 Tribonacci 词的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-182249-1C43-TwoSplythoffTribonacciRowDifference",
+  "review_scope": {
+    "boundary_cases": "The terminal pair is excluded and lone nonempty piles are winning. Distinct pairs with the same smaller pile are linked by a single move. Splits into two positive piles require a remainder of at least two.",
+    "correspondence": {
+      "conclusion": "At every positive source index n, the larger pile B_n of the sorted nonzero losing position equals Z_n minus X_n, the difference between the nth occurrences of 2 and 0.",
+      "correspondence": "A common zero-based rank connects the two list lookups and the cardinality of the earlier smaller piles. The two position shifts cancel, giving the final equality z = x + b.",
+      "definitions": "The lists iterate the three-letter substitution from 0. The move definition gives singles, bounded positive doubles and optional splits, and the fuel recursion decides normal-play losing status.",
+      "hypotheses": "Pile sizes and removal amounts are natural numbers. Double removals are positive, bounded by their piles and differ by at most one. A split requires an empty pile and two positive parts of the remainder.",
+      "reviewer": "site-review-U3vR15c4V09gh3zzQPxstQrSuillfNCMkMqP008WxRc",
+      "scope": "This is the unnumbered B-row observation for parameter 2. The nearby paired-step coding, the substitution-existence questions for parameters 2 and 3, the all-parameter finite-step question, and the ordinary-game Grundy questions have separate statements.",
+      "source_statement": "In §10, printed page 18 before Table 9, Fokkink and Rust propose that the 2-Splythoff P-position B-row equals the difference of the third and first rows of the Tribonacci positions table."
+    },
+    "dependencies": "Target.lean imports Mathlib and defines the moves, losing recursion, ranks and substitution internally. The paper supplies definitions and finite checks, while the target has no upstream proof dependency.",
+    "domains": "The moves use ordered pairs of nonnegative natural sizes and are invariant under swapping the two coordinates. Losing pairs use sorted representatives, and a natural rank k represents manuscript index k plus one.",
+    "nonvacuity": "Each letter occurs at every finite rank because each third-iterate block contains both letters. There are infinitely many losing positions: if they all had total at most M, then from (M+1,3M+4) a single leaves a coordinate above M and a double with or without a split leaves total above M. This would produce a losing position outside the bound. The target requires witnesses at every rank.",
+    "preparer": "site-publication-169c41b4ad9ff6a50ab4a1a53f4764d3b218a385",
+    "reviewer": "site-review-U3vR15c4V09gh3zzQPxstQrSuillfNCMkMqP008WxRc",
+    "source_sha256": "ea408d339f1c0b24080d5f235966841ec799aeca7211a66889d8270c3ff54100",
+    "target_digest": "bcba485a5e1845d0b183ac54a3c1d237c683d7416f44cd1b17daaea755f0e459"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Robbert Fokkink",
+      "Dan Rust"
+    ],
+    "locator": "arXiv:1904.08339v2, §10, printed p. 18, paragraph immediately before Table 9. See §2, printed pp. 4–5, and §4, printed pp. 8–9, for notation and conventions.",
+    "path": "README.md",
+    "prior_credit": "Fokkink and Rust state the proposed identity and give the initial entries of the 2-Splythoff Nim B-row in Table 9. Their Theorem 1 identifies the two adjacent row differences with the two coordinates of the P-positions of ordinary Splythoff Nim.",
+    "revision": "169c41b4ad9ff6a50ab4a1a53f4764d3b218a385",
+    "sha256": "ea408d339f1c0b24080d5f235966841ec799aeca7211a66889d8270c3ff54100"
+  },
+  "source_digest": "ea408d339f1c0b24080d5f235966841ec799aeca7211a66889d8270c3ff54100",
+  "sources": {
+    "README.md": {
+      "sha256": "ea408d339f1c0b24080d5f235966841ec799aeca7211a66889d8270c3ff54100"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef splythoffTwoMove (p q : ℕ × ℕ) : Prop :=\n  (q.1 < p.1 ∧ q.2 = p.2) ∨\n  (q.1 = p.1 ∧ q.2 < p.2) ∨\n  ∃ r s : ℕ,\n    0 < r ∧ 0 < s ∧ r ≤ p.1 ∧ s ≤ p.2 ∧\n    r ≤ s + 1 ∧ s ≤ r + 1 ∧\n    ((q.1 = p.1 - r ∧ q.2 = p.2 - s) ∨\n      ((r = p.1 ∨ s = p.2) ∧ 0 < q.1 ∧ 0 < q.2 ∧\n        q.1 + q.2 = (p.1 - r) + (p.2 - s)))\n\ndef splythoffTwoLosingWithin : ℕ → ℕ × ℕ → Prop\n  | 0, _ => True\n  | fuel + 1, p =>\n    ∀ q : ℕ × ℕ, splythoffTwoMove p q → ¬ splythoffTwoLosingWithin fuel q\n\ndef splythoffTwoLosing (p : ℕ × ℕ) : Prop :=\n  splythoffTwoLosingWithin (p.1 + p.2) p\n\ndef splythoffTwoEarlierSmallPiles (a : ℕ) : Set ℕ :=\n  {m | 0 < m ∧ m < a ∧ ∃ b : ℕ, m ≤ b ∧ splythoffTwoLosing (m, b)}\n\ndef splythoffTribonacciImage : ℕ → List ℕ\n  | 0 => [0, 1]\n  | 1 => [0, 2]\n  | _ => [0]\n\ndef splythoffTribonacciPrefix : ℕ → List ℕ\n  | 0 => [0]\n  | depth + 1 => (splythoffTribonacciPrefix depth).flatMap splythoffTribonacciImage\n\ndef splythoffTribonacciOccurrence (letter rank position : ℕ) : Prop :=\n  ∃ depth : ℕ,\n    let word := splythoffTribonacciPrefix depth\n    word[position]? = some letter ∧ (word.take position).count letter = rank\n\ndef wishpool_target_prop : Prop :=\n  ∀ rank : ℕ, ∃ a b x z : ℕ,\n    0 < a ∧ a ≤ b ∧ splythoffTwoLosing (a, b) ∧\n    (splythoffTwoEarlierSmallPiles a).ncard = rank ∧\n    splythoffTribonacciOccurrence 0 rank x ∧\n    splythoffTribonacciOccurrence 2 rank z ∧\n    z = x + b\n",
+    "state": "preparing",
+    "target_digest": "bcba485a5e1845d0b183ac54a3c1d237c683d7416f44cd1b17daaea755f0e459"
+  },
+  "target_id": "proposition"
+}

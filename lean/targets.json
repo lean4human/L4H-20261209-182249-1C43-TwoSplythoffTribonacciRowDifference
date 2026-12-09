@@ -24,6 +24,30 @@
           "value": "若等式成立，每个非零 P 局面的较大堆大小都可以直接由 Tribonacci 词中两种字母的位置确定。"
         }
       },
+      "review": {
+        "boundary_cases": "The terminal pair is excluded and lone nonempty piles are winning. Distinct pairs with the same smaller pile are linked by a single move. Splits into two positive piles require a remainder of at least two.",
+        "correspondence": {
+          "conclusion": "At every positive source index n, the larger pile B_n of the sorted nonzero losing position equals Z_n minus X_n, the difference between the nth occurrences of 2 and 0.",
+          "correspondence": "A common zero-based rank connects the two list lookups and the cardinality of the earlier smaller piles. The two position shifts cancel, giving the final equality z = x + b.",
+          "definitions": "The lists iterate the three-letter substitution from 0. The move definition gives singles, bounded positive doubles and optional splits, and the fuel recursion decides normal-play losing status.",
+          "hypotheses": "Pile sizes and removal amounts are natural numbers. Double removals are positive, bounded by their piles and differ by at most one. A split requires an empty pile and two positive parts of the remainder.",
+          "reviewer": "site-review-U3vR15c4V09gh3zzQPxstQrSuillfNCMkMqP008WxRc",
+          "scope": "This is the unnumbered B-row observation for parameter 2. The nearby paired-step coding, the substitution-existence questions for parameters 2 and 3, the all-parameter finite-step question, and the ordinary-game Grundy questions have separate statements.",
+          "source_statement": "In §10, printed page 18 before Table 9, Fokkink and Rust propose that the 2-Splythoff P-position B-row equals the difference of the third and first rows of the Tribonacci positions table."
+        },
+        "dependencies": "Target.lean imports Mathlib and defines the moves, losing recursion, ranks and substitution internally. The paper supplies definitions and finite checks, while the target has no upstream proof dependency.",
+        "domains": "The moves use ordered pairs of nonnegative natural sizes and are invariant under swapping the two coordinates. Losing pairs use sorted representatives, and a natural rank k represents manuscript index k plus one.",
+        "evidence": {
+          "audit_sha256": "7ec3c67ebf179321dbba5336a12e64ad5bbd297fded82b94954cdd6adf574e1c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "09f187d25d05345e42ed9f05f7efc075f3664ed3502648bb979bd39971fc7d30"
+        },
+        "nonvacuity": "Each letter occurs at every finite rank because each third-iterate block contains both letters. There are infinitely many losing positions: if they all had total at most M, then from (M+1,3M+4) a single leaves a coordinate above M and a double with or without a split leaves total above M. This would produce a losing position outside the bound. The target requires witnesses at every rank.",
+        "preparer": "site-publication-169c41b4ad9ff6a50ab4a1a53f4764d3b218a385",
+        "reviewer": "site-review-U3vR15c4V09gh3zzQPxstQrSuillfNCMkMqP008WxRc",
+        "source_sha256": "ea408d339f1c0b24080d5f235966841ec799aeca7211a66889d8270c3ff54100",
+        "target_digest": "bcba485a5e1845d0b183ac54a3c1d237c683d7416f44cd1b17daaea755f0e459"
+      },
       "source": {
         "authors": [
           "Robbert Fokkink",
@@ -35,7 +59,7 @@
         "revision": "169c41b4ad9ff6a50ab4a1a53f4764d3b218a385",
         "sha256": "ea408d339f1c0b24080d5f235966841ec799aeca7211a66889d8270c3ff54100"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bcba485a5e1845d0b183ac54a3c1d237c683d7416f44cd1b17daaea755f0e459"
     }
   }
